@@ -1,0 +1,52 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #eef3f8;
+  --color-bg-strong: #d8e3ef;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f9fc;
+  --color-text: #142033;
+  --color-text-soft: #425166;
+  --color-border: #aebed0;
+  --color-accent: #0f766e;
+  --color-accent-strong: #115e59;
+  --color-accent-contrast: #f0fdfa;
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-success: #166534;
+  --color-success-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--color-text);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(216, 227, 239, 0.52) 0%,
+      rgba(238, 243, 248, 0.92) 18%,
+      rgba(238, 243, 248, 1) 100%
+    ),
+    linear-gradient(90deg, rgba(15, 118, 110, 0.06) 0%, rgba(14, 116, 144, 0.04) 100%);
+}
+
+a {
+  color: inherit;
+}

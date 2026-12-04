@@ -1,0 +1,276 @@
+.cart-page {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.78fr);
+  align-items: start;
+}
+
+.cart-page__list,
+.cart-page__checkout {
+  display: grid;
+  gap: 14px;
+  border-color: rgba(14, 116, 144, 0.2);
+  transition: box-shadow 180ms ease;
+}
+
+.cart-page__list:hover,
+.cart-page__checkout:hover {
+  box-shadow: 0 18px 32px rgba(15, 23, 42, 0.12);
+}
+
+.cart-page__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.cart-page__header h1 {
+  margin: 0;
+}
+
+.cart-page__header a {
+  color: var(--color-accent-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cart-page__empty {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.cart-table-wrap {
+  overflow-x: auto;
+}
+
+.cart-table td,
+.cart-table th {
+  white-space: nowrap;
+}
+
+.cart-table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.cart-table tbody tr:hover {
+  background: rgba(14, 116, 144, 0.06);
+}
+
+.cart-qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-qty-controls button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  font-weight: 800;
+  transition:
+    transform 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.cart-qty-controls button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(14, 116, 144, 0.35);
+  background: rgba(14, 116, 144, 0.08);
+}
+
+.cart-qty-controls span {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cart-table__remove {
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #9f1239;
+  padding: 0 12px;
+  font-weight: 700;
+  transition:
+    transform 140ms ease,
+    filter 140ms ease;
+}
+
+.cart-table__remove:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+
+.cart-summary {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--color-surface-muted);
+  border: 1px solid rgba(174, 190, 208, 0.66);
+}
+
+.cart-summary p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cart-summary__total {
+  border-top: 1px dashed rgba(66, 81, 102, 0.35);
+  padding-top: 8px;
+  font-size: 1.06rem;
+}
+
+.card-payment-fields {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(14, 116, 144, 0.22);
+  background: rgba(224, 242, 254, 0.34);
+}
+
+.card-payment-fields__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.card-payment-fields__brand {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+.payment-simulation-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(15, 23, 42, 0.48);
+}
+
+.payment-simulation-modal__panel {
+  width: min(100%, 560px);
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(174, 190, 208, 0.8);
+  background: #fff;
+  box-shadow: 0 26px 40px rgba(15, 23, 42, 0.25);
+}
+
+.payment-simulation-modal__panel h3 {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.payment-simulation-modal__done {
+  margin: 0;
+  text-align: center;
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.payment-simulation-modal__progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #dbe5ef;
+}
+
+.payment-simulation-modal__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5a4 0%, #0f766e 100%);
+  transition: width 260ms ease;
+}
+
+.payment-simulation-modal__steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.payment-simulation-modal__steps li {
+  color: var(--color-text-soft);
+  font-weight: 600;
+}
+
+.payment-simulation-modal__steps li.is-active {
+  color: #0c4a6e;
+}
+
+.payment-simulation-modal__steps li.is-done {
+  color: var(--color-success);
+}
+
+.payment-simulation-modal__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.payment-simulation-modal__button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #0f766e;
+  border-radius: 12px;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payment-simulation-modal__button.is-secondary {
+  border-color: #aebed0;
+  background: #fff;
+  color: var(--color-text);
+}
+
+.payment-simulation-modal__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cart-page__message,
+.cart-page__success {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.cart-page__message {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.cart-page__success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+@media (max-width: 1080px) {
+  .cart-page {
+    grid-template-columns: 1fr;
+  }
+
+  .card-payment-fields__row {
+    grid-template-columns: 1fr;
+  }
+}

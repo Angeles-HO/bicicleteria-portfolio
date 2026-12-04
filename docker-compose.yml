@@ -1,0 +1,106 @@
+services:
+  migrate:
+    image: postgres:16-alpine
+    container_name: bicicleteria2-migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: bicicleteria
+      DB_USER: bicicleteria
+      PGPASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el entorno o en .env}
+    volumes:
+      - ./src/main/Backend/migrate_database.sh:/migrate/migrate_database.sh:ro
+      - ./src/main/Backend/database:/migrate/database:ro
+    entrypoint: ['/bin/sh', '/migrate/migrate_database.sh']
+    working_dir: /migrate
+    networks:
+      - bicicleteria_net
+    restart: 'no'
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bicicleteria2-app
+    ports:
+      - '3000:3000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      AUTO_MIGRATE: 'false'
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: bicicleteria
+      DB_USER: bicicleteria
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el entorno o en .env}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MP_PUBLIC_KEY: ${MP_PUBLIC_KEY:-}
+      MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}
+      BANK_NAME: ${BANK_NAME:-}
+      BANK_CBU: ${BANK_CBU:-}
+      BANK_ALIAS: ${BANK_ALIAS:-}
+      MP_MODE: ${MP_MODE:-sandbox}
+      MP_ALLOW_MOCK: ${MP_ALLOW_MOCK:-false}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      MP_SUCCESS_URL: ${MP_SUCCESS_URL:-http://localhost:5173/carrito}
+      MP_FAILURE_URL: ${MP_FAILURE_URL:-http://localhost:5173/carrito}
+      MP_PENDING_URL: ${MP_PENDING_URL:-http://localhost:5173/carrito}
+    networks:
+      - bicicleteria_net
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: bicicleteria2-postgres
+    environment:
+      POSTGRES_DB: bicicleteria
+      POSTGRES_USER: bicicleteria
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el entorno o en .env}
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bicicleteria -d bicicleteria']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bicicleteria_net
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: bicicleteria2-redis
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bicicleteria_net
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  bicicleteria_net:
+    driver: bridge

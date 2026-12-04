@@ -1,0 +1,23 @@
+.app-footer {
+  margin-top: 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  color: #475569;
+  font-size: 14px;
+}
+
+.app-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 20px 22px;
+}
+
+@media (max-width: 640px) {
+  .app-footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

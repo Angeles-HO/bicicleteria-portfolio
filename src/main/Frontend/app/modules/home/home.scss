@@ -1,0 +1,11 @@
+.store-home {
+  display: grid;
+  gap: 46px;
+  padding-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .store-home {
+    gap: 34px;
+  }
+}

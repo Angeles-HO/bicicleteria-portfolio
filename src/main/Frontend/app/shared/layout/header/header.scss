@@ -1,0 +1,347 @@
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(17, 94, 89, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+.header-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  gap: 18px;
+  position: relative;
+}
+
+.sec_izq {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.sec_cent {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.sec_derecha {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.app-header__brand {
+  text-decoration: none;
+}
+
+.store-logo {
+  color: var(--color-text);
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+
+  span {
+    color: #0f766e;
+  }
+}
+
+.header-panel {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
+}
+
+.header-mobile-overlay {
+  display: none;
+}
+
+.app-header__nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.header-link:hover,
+.header-link:focus-visible,
+.header-link.is-active {
+  color: var(--color-text);
+  background: rgba(15, 118, 110, 0.12);
+}
+
+.header-link__icon {
+  display: none;
+}
+
+.app-header__session {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.app-header__welcome {
+  color: var(--color-text-soft);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.app-header__welcome.is-admin {
+  color: #92400e;
+  font-weight: 800;
+}
+
+.store-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.store-cart span {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.store-cart:hover,
+.store-cart:focus-visible {
+  border-color: rgba(15, 118, 110, 0.22);
+  background: rgba(15, 118, 110, 0.08);
+}
+
+.header-sidebar {
+  display: grid;
+  gap: 10px;
+}
+
+.header-sidebar__title {
+  margin: 0 0 4px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.header-sidebar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(219, 234, 254, 0.5);
+  color: #1e3a8a;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.header-sidebar a:hover,
+.header-sidebar a:focus-visible {
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--color-text);
+}
+
+.header-hamburger {
+  display: none;
+  margin-left: auto;
+}
+
+.header-hamburger__button {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #ffffff;
+
+  span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    margin: 0 auto;
+    border-radius: 999px;
+    background: #111827;
+    transition:
+      transform 160ms ease,
+      opacity 160ms ease;
+  }
+}
+
+.header-hamburger__button.is-open {
+  span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  span:nth-child(2) {
+    opacity: 0;
+  }
+
+  span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 1050px) {
+  .header-shell {
+    padding: 0 16px;
+  }
+
+  .header-content {
+    min-height: 64px;
+    flex-wrap: nowrap;
+  }
+
+  .store-logo {
+    font-size: 28px;
+  }
+
+  .header-hamburger {
+    display: inline-flex;
+  }
+
+  .header-panel {
+    display: none;
+    width: calc(100% - 32px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid rgba(17, 94, 89, 0.16);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.18);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 16px;
+    right: 16px;
+    z-index: 120;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+  }
+
+  .header-panel.is-open {
+    display: flex;
+  }
+
+  .header-mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 64px 0 0;
+    background: rgba(15, 23, 42, 0.2);
+    z-index: 110;
+  }
+
+  .header-mobile-overlay.is-open {
+    display: block;
+  }
+
+  .sec_cent,
+  .sec_derecha {
+    width: 100%;
+    justify-content: stretch;
+    margin-left: 0;
+  }
+
+  .app-header__nav,
+  .app-header__session {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .header-link {
+    justify-content: flex-start;
+    width: 100%;
+    border-radius: 12px;
+    text-transform: none;
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .header-link__icon {
+    display: inline-flex;
+  }
+
+  .app-header__welcome {
+    padding: 0 12px;
+    white-space: normal;
+  }
+
+  .store-cart {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 12px;
+    border-radius: 12px;
+    border-color: rgba(17, 94, 89, 0.14);
+  }
+}
+
+@media (max-width: 560px) {
+  .header-shell {
+    padding: 0 12px;
+  }
+
+  .store-logo {
+    font-size: 24px;
+  }
+
+  .header-panel {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "bicicleteria2",
+  "version": "1.0.0",
+  "description": "Bicicleteria para PPIV",
+  "main": "src/main/Backend/server.js",
+  "scripts": {
+    "prepare": "husky",
+    "start": "node src/main/Backend/server.js",
+    "dev": "node --watch src/main/Backend/server.js",
+    "backend:dev": "node --watch src/main/Backend/server.js",
+    "frontend:dev": "vite --config src/main/Frontend/app/vite.config.js",
+    "frontend:build": "vite build --config src/main/Frontend/app/vite.config.js",
+    "frontend:preview": "vite preview --config src/main/Frontend/app/vite.config.js",
+    "dev:full": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "build": "npm run frontend:build",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:ps": "docker compose ps",
+    "test": "node --test src/main/Backend/server.test.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Angeles-HO/bicicleteria-portfolio.git"
+  },
+  "author": "Angeles-HO && co.",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Angeles-HO/bicicleteria-portfolio/issues"
+  },
+  "homepage": "https://github.com/Angeles-HO/bicicleteria-portfolio#readme",
+  "dependencies": {
+    "bootstrap": "5.3.8",
+    "express": "5.2.1",
+    "lucide-react": "^1.3.0",
+    "pg": "8.20.0",
+    "react": "19.2.0",
+    "react-bootstrap": "2.10.10",
+    "react-dom": "19.2.0",
+    "react-router-dom": "7.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "25.5.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "9.1.2",
+    "husky": "9.1.7",
+    "prettier": "3.6.2",
+    "sass-embedded": "1.98.0",
+    "typescript": "5.9.3",
+    "vite": "8.0.3"
+  }
+}

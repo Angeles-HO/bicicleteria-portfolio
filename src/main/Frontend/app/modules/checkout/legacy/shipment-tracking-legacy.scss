@@ -1,0 +1,234 @@
+.envio-container {
+  display: grid;
+  gap: 16px;
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+.envio-container--loading {
+  min-height: 140px;
+  place-items: center;
+  text-align: center;
+  color: var(--color-text-soft);
+}
+
+.envio-container__header h2 {
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.envio-container__header p {
+  margin: 6px 0 0;
+  color: var(--color-text-soft);
+}
+
+.envio-lista {
+  display: grid;
+  gap: 16px;
+}
+
+.detalle-caja {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #dbe5ef;
+  display: grid;
+  gap: 14px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.detalle-caja:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.1);
+}
+
+.detalle-caja--pendiente {
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+.detalle-caja--enviado {
+  border-color: rgba(249, 115, 22, 0.28);
+}
+
+.detalle-caja--recibido {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.detalle-caja__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.detalle-caja__header h3 {
+  margin: 0;
+}
+
+.estado-badge {
+  min-height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.estado-badge--pendiente {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.estado-badge--enviado {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.estado-badge--recibido {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.detalle-caja__grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detalle-caja__group {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.detalle-caja__group h4 {
+  margin: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #475569;
+}
+
+.detalle-caja__group p {
+  margin: 0;
+}
+
+.linea-tiempo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  position: relative;
+  margin: 4px 0;
+}
+
+.nodo {
+  padding: 10px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.nodo.completado {
+  border-color: #16a34a;
+  color: #166534;
+  background-color: #e8f5e9;
+}
+
+.nodo.activo {
+  border-color: #0ea5e9;
+  color: #0c4a6e;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.15);
+}
+
+.linea-tiempo__track {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 999px;
+  background: #dbe5ef;
+  overflow: hidden;
+}
+
+.linea-tiempo__fill {
+  display: block;
+  height: 100%;
+  width: var(--progress-width, 0%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5a4 0%, #22c55e 100%);
+  transition: width 320ms ease;
+}
+
+.actualizacion {
+  font-size: 0.85rem;
+  color: #888;
+  text-align: right;
+  margin: 10px 0 0;
+}
+
+.envio-acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.envio-acciones button {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid #0f766e;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 700;
+  padding: 0 12px;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    filter 160ms ease;
+}
+
+.envio-acciones button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.envio-acciones button.is-secondary {
+  background: #fff;
+  border-color: #aebed0;
+  color: var(--color-text);
+}
+
+@media (max-width: 720px) {
+  .detalle-caja__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .linea-tiempo {
+    grid-template-columns: 1fr;
+  }
+
+  .nodo {
+    border-radius: 12px;
+  }
+
+  .envio-acciones button {
+    width: 100%;
+  }
+}
